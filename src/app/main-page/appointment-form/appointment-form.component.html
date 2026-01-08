@@ -1,0 +1,90 @@
+<form class="employee-form" [formGroup]="form" (ngSubmit)="save()">
+  <button type="button" class="close-btn" mat-icon-button (click)="cancel()">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <h2>{{ isEditMode ? 'Editar cita' : 'Nueva cita' }}</h2>
+
+  <!-- Nombre -->
+  <div class="form-group">
+    <label>Nombre:</label>
+    <input type="text" formControlName="patientName" required maxlength="50">
+    <div class="error-message" *ngIf="form.get('patientName')?.hasError('required') && form.get('patientName')?.touched">
+      El nombre es obligatorio
+    </div>
+    <div class="error-message" *ngIf="form.get('patientName')?.hasError('maxlength')">
+      Máximo 50 caracteres permitidos
+    </div>
+  </div>
+
+  <!-- Apellidos -->
+  <div class="form-group">
+    <label>Apellidos:</label>
+    <input type="text" formControlName="patientLastName" required maxlength="50">
+    <div class="error-message" *ngIf="form.get('patientLastName')?.hasError('required') && form.get('patientLastName')?.touched">
+      Los apellidos son obligatorios
+    </div>
+    <div class="error-message" *ngIf="form.get('patientLastName')?.hasError('maxlength')">
+      Máximo 50 caracteres permitidos
+    </div>
+  </div>
+
+  <!-- DNI -->
+  <div class="form-group">
+    <label>DNI:</label>
+    <input type="text" formControlName="patientDNI" required maxlength="9">
+    <div class="error-message" *ngIf="form.get('patientDNI')?.hasError('required') && form.get('patientDNI')?.touched">
+      El DNI es obligatorio
+    </div>
+    <div class="error-message" *ngIf="form.get('patientDNI')?.hasError('invalidDNI')">
+      DNI inválido (formato 12345678A)
+    </div>
+  </div>
+
+  <!-- Teléfono -->
+  <div class="form-group">
+    <label>Teléfono:</label>
+    <input type="text" formControlName="patientPhone" required maxlength="9">
+    <div class="error-message" *ngIf="form.get('patientPhone')?.hasError('required') && form.get('patientPhone')?.touched">
+      El teléfono es obligatorio
+    </div>
+    <div class="error-message" *ngIf="form.get('patientPhone')?.hasError('pattern')">
+      Debe tener 9 dígitos
+    </div>
+  </div>
+
+  <!-- Fecha de nacimiento -->
+  <div class="form-group">
+    <label>Fecha de nacimiento:</label>
+    <input type="date" formControlName="patientBirthDate" required>
+    <div class="error-message" *ngIf="form.get('patientBirthDate')?.hasError('required') && form.get('patientBirthDate')?.touched">
+      La fecha de nacimiento es obligatoria
+    </div>
+  </div>
+
+  <!-- Fecha y hora cita -->
+  <div class="form-group">
+    <label>Fecha y hora de la cita:</label>
+    <input type="datetime-local" formControlName="dateTime" required>
+    <div class="error-message" *ngIf="form.get('dateTime')?.hasError('required') && form.get('dateTime')?.touched">
+      La fecha y hora son obligatorias
+    </div>
+    <div class="error-message" *ngIf="form.get('dateTime')?.hasError('duplicateDateTime')">
+      Ya existe una cita en esta fecha y hora
+    </div>
+  </div>
+
+  <!-- Observaciones -->
+  <div class="form-group">
+    <label>Observaciones:</label>
+    <textarea formControlName="observations" rows="3" maxlength="200"></textarea>
+    <div class="error-message" *ngIf="form.get('observations')?.hasError('maxlength')">
+      Máximo 200 caracteres permitidos
+    </div>
+  </div>
+
+  <button type="submit" class="submit-btn" [disabled]="form.invalid">
+    {{ isEditMode ? 'Actualizar' : 'Crear' }}
+  </button>
+</form>
+    

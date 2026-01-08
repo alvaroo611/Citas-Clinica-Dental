@@ -1,0 +1,120 @@
+.appointment-list {
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.google-search-bar {
+  max-width: 600px;
+  border: 1px solid #dcdcdc;
+  border-radius: 25px;
+  background-color: #f1f3f4;
+  height: 50px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.google-search-bar .form-control {
+  border: none;
+  background-color: transparent;
+  padding-left: 20px;
+  font-size: 16px;
+  height: 100%;
+  border-radius: 25px 0 0 25px;
+  flex-grow: 1;
+  padding-right: 50px;
+}
+
+.google-search-bar .btn {
+  border: none;
+  border-radius: 0 25px 25px 0;
+  background-color: #f1f3f4;
+  font-size: 20px;
+  padding: 0 15px;
+  position: absolute;
+  right: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.create-appointment-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-left: auto;
+}
+
+.appointment-items {
+  list-style-type: none;
+  padding: 0;
+}
+
+.appointment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #f6f4f4;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.appointment-item h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.appointment-actions button {
+  margin-left: 10px;
+}
+
+.appointment-header {
+  position: relative;
+  background-color: #302dd4;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  margin-bottom: 20px;
+}
+
+.appointment-header h1 {
+  font-size: 36px;
+  font-weight: bold;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.back-button {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: white !important;
+  border: none;
+}
+.clinic-logo {
+  width: 80px;   /* ancho deseado */
+  height: auto;  /* mantiene la proporción */
+  transition: transform 0.3s;
+   transform: scale(1.5);
+}

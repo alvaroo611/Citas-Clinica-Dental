@@ -1,0 +1,110 @@
+/* Copiado y adaptado de tu employee-form */
+
+.employee-form {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 400px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Scroll personalizado */
+.employee-form::-webkit-scrollbar {
+  width: 8px;
+}
+.employee-form::-webkit-scrollbar-thumb {
+  background-color:  rgb(60, 114, 231);
+  border-radius: 10px;
+}
+.employee-form::-webkit-scrollbar-track {
+  background-color: #f0f0f0;
+  border-radius: 10px;
+}
+
+h2 {
+  text-align: center;
+  color:  rgb(60, 114, 231);
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  background-color: #f9f9f9;
+  transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: rgb(60, 106, 231);
+  background-color: #fff;
+  outline: none;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  background-color: rgb(60, 114, 231);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #302dd4;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #3c4de7;
+  cursor: pointer;
+}
+.close-btn:hover {
+  color: rgb(60, 114, 231);
+}
+/* Mensajes de error */
+.error-message {
+  color: #e74c3c; /* rojo intenso */
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Resaltar input con error */
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border: 1px solid #e74c3c; /* borde rojo */
+  background-color: #fdecea; /* fondo muy clarito */
+}
+
+/* Resaltar select si tuvieras */
+select.ng-invalid.ng-touched {
+  border: 1px solid #e74c3c;
+  background-color: #fdecea;
+}

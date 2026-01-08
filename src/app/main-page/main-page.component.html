@@ -1,0 +1,50 @@
+<div class="appointment-header">
+  <!-- Logo en lugar de la flecha -->
+  <button mat-icon-button class="back-button" (click)="closeTab()">
+    <img src="assets/logo-clinica.png" alt="Logo Clínica" class="clinic-logo">
+  </button>
+
+  <div class="appointment-title">
+    <h1>CitasClinic</h1>
+  </div>
+</div>
+
+
+<div class="appointment-list">
+  <div class="header-actions">
+    <div class="google-search-bar">
+      <input type="text" class="form-control" placeholder="Buscar paciente..." (input)="onSearch($event)">
+      <button class="btn"><i class="bi bi-search"></i></button>
+    </div>
+    <button mat-raised-button color="primary" (click)="openCreateAppointmentDialog()" class="create-appointment-btn">
+      <mat-icon>add</mat-icon> Crear Nueva Cita
+    </button>
+  </div>
+
+  <ul class="appointment-items">
+  <li *ngFor="let appointment of filteredAppointments" class="appointment-item">
+    <div class="appointment-info">
+      <h3>
+        <mat-icon>event</mat-icon> {{ appointment.patient.name }} {{ appointment.patient.lastName }}
+      </h3>
+      <p><strong>DNI:</strong> {{ appointment.patient.dni }}</p>
+      <p><strong>Tel:</strong> {{ appointment.patient.phone }}</p>
+      <p><strong>Fecha:</strong> {{ appointment.dateTime | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p *ngIf="appointment.observations"><strong>Observaciones:</strong> {{ appointment.observations }}</p>
+    </div>
+
+    <div class="appointment-actions">
+      <!-- Editar cita -->
+      <button mat-icon-button color="accent" (click)="openEditAppointmentDialog(appointment)">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      <!-- Eliminar cita -->
+      <button mat-icon-button color="warn" (click)="deleteAppointment(appointment.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </li>
+</ul>
+
+</div>
