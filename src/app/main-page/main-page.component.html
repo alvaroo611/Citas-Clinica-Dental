@@ -5,7 +5,7 @@
   </button>
 
   <div class="appointment-title">
-    <h1>CitasClinic</h1>
+    <h1>DavanteDent</h1>
   </div>
 </div>
 
@@ -22,29 +22,29 @@
   </div>
 
   <ul class="appointment-items">
-  <li *ngFor="let appointment of filteredAppointments" class="appointment-item">
-    <div class="appointment-info">
-      <h3>
-        <mat-icon>event</mat-icon> {{ appointment.patient.name }} {{ appointment.patient.lastName }}
-      </h3>
-      <p><strong>DNI:</strong> {{ appointment.patient.dni }}</p>
-      <p><strong>Tel:</strong> {{ appointment.patient.phone }}</p>
-      <p><strong>Fecha:</strong> {{ appointment.dateTime | date:'dd/MM/yyyy HH:mm' }}</p>
-      <p *ngIf="appointment.observations"><strong>Observaciones:</strong> {{ appointment.observations }}</p>
-    </div>
+    <li *ngFor="let appointment of filteredAppointments" class="appointment-item">
+        <div class="appointment-info">
+        <h3>
+            <mat-icon>event</mat-icon> {{ appointment.patient.name }} {{ appointment.patient.lastName }}
+        </h3>
+        <p><strong>DNI:</strong> {{ appointment.patient.dni }}</p>
+        <p><strong>Tel:</strong> {{ appointment.patient.phone }}</p>
+        <p><strong>Fecha:</strong> {{ appointment.dateTime | date:'dd/MM/yyyy HH:mm' }}</p>
+        <p *ngIf="appointment.observations"><strong>Observaciones:</strong> {{ appointment.observations }}</p>
+        </div>
 
-    <div class="appointment-actions">
-      <!-- Editar cita -->
-      <button mat-icon-button color="accent" (click)="openEditAppointmentDialog(appointment)">
-        <mat-icon>edit</mat-icon>
-      </button>
+        <div class="appointment-actions">
+        <!-- Editar cita -->
+        <button mat-icon-button color="accent" (click)="openEditAppointmentDialog(appointment)">
+            <mat-icon>edit</mat-icon>
+        </button>
 
-      <!-- Eliminar cita -->
-      <button mat-icon-button color="warn" (click)="deleteAppointment(appointment.id)">
-        <mat-icon>delete</mat-icon>
-      </button>
-    </div>
-  </li>
-</ul>
+        <!-- Eliminar cita -->
+        <button mat-icon-button color="warn" (click)="deleteAppointment(appointment.id)">
+            <mat-icon>delete</mat-icon>
+        </button>
+        </div>
+    </li>
+  </ul>
 
 </div>

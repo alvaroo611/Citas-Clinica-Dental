@@ -116,5 +116,5 @@
   width: 80px;   /* ancho deseado */
   height: auto;  /* mantiene la proporción */
   transition: transform 0.3s;
-   transform: scale(1.5);
+   transform: scale(2.0);
 }
